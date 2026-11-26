@@ -1,10 +1,8 @@
 # FieldAudit
 
-An offline-first audit / inspection app: build checklists, conduct audits on a
-phone with **no signal** (photos, signatures, GPS, barcodes), get scores and
-grades, raise and close **corrective actions**, see a dashboard and export PDF
-reports. One Flutter codebase for **Android** and the **web (installable PWA)**,
-and a server in Dart. A learning project modelled on *auditForm*.
+FieldAudit is a full-stack Dart app for inspections and audits done on site. Admins build checklist forms with scoring, conditional questions and auto-fail rules. Inspectors carry out audits on an Android phone or in the browser as an installable PWA, even with no network. Answers, photos, signatures, GPS and barcode scans are saved on the device and sync when the connection returns. When a question fails, the app raises a corrective action, which is tracked until someone with proof marks it fixed.
+
+One Dart codebase covers everything. The scoring rules live in a shared audit_core package, so the app shows the score live while offline and the server recalculates the official score on submit.
 
 | Folder | What it is |
 |---|---|

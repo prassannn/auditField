@@ -1,0 +1,6 @@
+# HTTPS for FieldAudit. Caddy fetches and renews the certificate by itself.
+{$DOMAIN} {
+	encode zstd gzip
+	header Strict-Transport-Security "max-age=31536000"
+	reverse_proxy server:8080
+}

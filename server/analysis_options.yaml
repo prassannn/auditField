@@ -1,0 +1,15 @@
+include: package:dart_frog_lint/recommended.yaml
+
+formatter:
+  page_width: 100
+
+linter:
+  rules:
+    # Relaxed for this learning project: comments explain the WHY where it
+    # matters instead of on every member; relative imports inside lib/ are fine.
+    public_member_api_docs: false
+    lines_longer_than_80_chars: false
+    always_use_package_imports: false
+    leading_newlines_in_multiline_strings: false
+    # A `default:` for unsupported HTTP methods reads better than listing them all.
+    no_default_cases: false

@@ -1,0 +1,66 @@
+# FieldAudit on a server: Postgres + the API/web app + Caddy (HTTPS).
+#   1. cp .env.example .env   and fill it in
+#   2. docker compose up -d
+# The web app, the PWA install, the camera and GPS all need HTTPS: Caddy gets
+# a free certificate for DOMAIN automatically (ports 80 and 443 must be open).
+name: fieldaudit
+
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fieldaudit
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      POSTGRES_DB: fieldaudit
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldaudit -d fieldaudit"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  server:
+    image: fieldaudit-server:${SERVER_TAG:-latest}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env (32+ random characters)}
+      DB_HOST: db
+      DB_PORT: "5432"
+      DB_NAME: fieldaudit
+      DB_USER: fieldaudit
+      DB_PASSWORD: ${DB_PASSWORD}
+      STORAGE_DIR: /data/storage
+      TRUST_PROXY: "true"              # Caddy passes the real client IP
+      SEED_DEMO: ${SEED_DEMO:-false}   # true = add demo data on first start
+      SEED_PASSWORD: ${SEED_PASSWORD:-}
+    volumes:
+      - storage:/data/storage          # uploaded photos and signatures
+    expose:
+      - "8080"
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN in .env, e.g. audit.example.com}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+
+volumes:
+  db-data:
+  storage:
+  caddy-data:
+  caddy-config:

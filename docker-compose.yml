@@ -1,0 +1,28 @@
+# Local development services for FieldAudit.
+#   docker compose up -d db      → start Postgres
+#   docker compose down          → stop it (data is kept in the db-data volume)
+name: fieldaudit
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      # Development-only credentials. The port is bound to 127.0.0.1,
+      # so nothing outside this laptop can reach it.
+      POSTGRES_USER: fieldaudit
+      POSTGRES_PASSWORD: fieldaudit_dev
+      POSTGRES_DB: fieldaudit
+    ports:
+      - "127.0.0.1:5440:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      # Runs once, on the very first start: creates the test database.
+      - ./server/db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fieldaudit -d fieldaudit"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  db-data:

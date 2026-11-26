@@ -1,0 +1,21 @@
+# Dart / Flutter
+.dart_tool/
+build/
+*.iml
+.idea/
+
+# Dart Frog generated code
+server/.dart_frog/
+
+# Local secrets and uploaded files
+.env
+*.env
+server/storage/
+
+# OS
+.DS_Store
+server/public/
+
+# Deployment secrets and backups
+deploy/.env
+deploy/backups/

@@ -1,0 +1,26 @@
+name: server
+description: FieldAudit REST API (Dart Frog + Postgres).
+version: 1.0.0+1
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+resolution: workspace
+
+dependencies:
+  audit_core:
+    path: ../packages/audit_core
+  bcrypt: ^1.2.0
+  crypto: ^3.0.8
+  dart_frog: ^1.1.0
+  dart_jsonwebtoken: ^3.4.1
+  postgres: ^3.7.0
+  sentry: ^10.6.0
+  uuid: ^4.6.0
+
+dev_dependencies:
+  dart_frog_lint: ^0.1.0
+  http: ^1.6.0
+  http_parser: ^4.1.2
+  mocktail: ^1.0.0
+  test: ^1.0.0

@@ -1,0 +1,13 @@
+# Root of the FieldAudit monorepo (a Dart "pub workspace").
+# One `dart pub get` here resolves ALL packages together, with one lock file,
+# so the app and the server always use the same audit_core code.
+name: fieldaudit_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+workspace:
+  - packages/audit_core
+  - server
+  - app

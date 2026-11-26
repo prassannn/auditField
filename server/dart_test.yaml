@@ -1,0 +1,6 @@
+# Test files share ONE test database, so they must run one at a time.
+concurrency: 1
+tags:
+  # End-to-end HTTP tests: they skip themselves unless E2E_BASE_URL is set.
+  # Run them with tool/e2e.sh (builds and starts a real server first).
+  e2e: {}
